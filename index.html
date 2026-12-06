@@ -251,8 +251,11 @@
   .ev-film { margin-top: 20px; font-size: 13px; line-height: 1.9; color: var(--muted); }
   .ev-film strong { color: var(--ink); font-weight: 500; }
   .ev-host { margin-top: 16px; font-size: 13px; letter-spacing: .06em; color: var(--blue); }
+  .ev-cta { margin-top: 28px; }
   .ev-stills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 48px; }
   .ev-stills img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
+  .ev-stills.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ev-stills.four img { aspect-ratio: 1 / 1; object-position: 50% 30%; }
   @media (max-width: 800px) {
     .modal { padding: 0; }
     .modal-panel { max-height: 100vh; height: 100%; padding: 56px 20px 32px; }
@@ -323,7 +326,7 @@
       <div class="nav-item">
         <a href="#projects">Projects</a>
         <div class="mega">
-          <div><h4>Projects</h4><ul><li><a href="#projects" data-en="(Coming soon)">（待细化）</a></li></ul></div>
+          <div><h4>Projects</h4></div>
         </div>
       </div>
       <div class="nav-item">
@@ -549,6 +552,50 @@ const JOURNEYS = [
 /* ---------- Projects 活动：新活动复制一整段 { ... } 加在最前面 ---------- */
 const EVENTS = [
   {
+    cover: "images/event-02-poster.jpg",
+    city: "海德堡", cityEn: "Heidelberg",
+    title: "INTERWOVEN&nbsp;· 海德堡圣诞集市", titleEn: "INTERWOVEN&nbsp;· Heidelberg Christmas Market",
+    date: "2026.12.12 周六", dateEn: "Sat, 12 Dec 2026",
+    time: "15:00 – 18:00",
+    address: "Wilhelmsplatz, 69115 Heidelberg",
+    posters: [
+      { src: "images/event-02-poster.jpg", label: "", alt: "INTERWOVEN 海德堡圣诞集市活动海报", altEn: "Poster for INTERWOVEN at the Heidelberg Christmas Market" },
+    ],
+    stills: ["images/event-02-still-1.jpg", "images/event-02-still-2.jpg", "images/event-02-still-3.jpg", "images/event-02-still-4.jpg"],
+    detail: {
+      en: {
+        kicker: "Christmas Market · Heidelberg",
+        title: "INTERWOVEN&nbsp;· Heidelberg Christmas Market",
+        paras: [
+          "This winter we're bringing a piece of Yunnan's craft heritage to Heidelberg's Christmas market.",
+          "At our stall you'll find hand-woven Mosuo bags and crocheted coasters, net bags knotted by Hani women from Ge vine (Pueraria) fibre, and incense from Yunnan. Every piece is made by hand by women artisans in the mountains of southwest China, and no two are alike.",
+          "Stop by, feel the fibres, and hear where they come from. The stall is also a first glimpse of our exhibition project INTERWOVEN.",
+        ],
+        facts: [
+          ["Date", "Saturday, 12 December 2026"],
+          ["Time", "15:00–18:00"],
+          ["Location", "Wilhelmsplatz, 69115 Heidelberg"],
+        ],
+        cta: "Visit our craft shop",
+      },
+      zh: {
+        kicker: "圣诞集市 · 海德堡",
+        title: "INTERWOVEN&nbsp;· 海德堡圣诞集市",
+        paras: [
+          "冬天的海德堡，我们把云南的一段手艺带到了圣诞集市。",
+          "摊位上有摩梭人的手织布包和钩织杯垫，有哈尼人用葛藤纤维一针一针结成的网兜，还有来自云南的线香。每一件都出自山里女性手艺人之手，没有两件完全一样。",
+          "来摊位前停一停，摸摸这些纤维，听我们讲讲它们从哪里来。这也是我们展览项目 INTERWOVEN 编织之间的一次小小预告。",
+        ],
+        facts: [
+          ["日期", "2026年12月12日（周六）"],
+          ["时间", "15:00–18:00"],
+          ["地点", "Wilhelmsplatz, 69115 Heidelberg"],
+        ],
+        cta: "逛逛我们的手作商店",
+      },
+    },
+  },
+  {
     cover: "images/event-01-still-1.jpg",
     city: "曼海姆", cityEn: "Mannheim",
     title: "《寻根》纪录片放映", titleEn: "In Search of Roots: Documentary Screening",
@@ -640,7 +687,7 @@ const templates = {
           <div class="place">${pick(d, "city")}</div>
           <div class="name">${pick(d, "title")}</div>
           <div class="row">${cal}${pick(d, "date")}</div>
-          <div class="row">${clock}${d.time}</div>
+          ${d.time ? `<div class="row">${clock}${d.time}</div>` : ""}
           <div class="row">${pin}${pick(d, "address")}</div>
           <div class="more">${L("活动详情", "Event details")} →</div>
         </div>
@@ -702,22 +749,23 @@ function renderEvent() {
   eventBody.innerHTML = `
     <div class="ev-grid">
       <div class="ev-posters">
-        <img class="ev-poster-main" src="${ev.posters[posterIndex].src}" alt="${L("活动海报", "Event poster")}">
-        <div class="ev-thumbs">
+        <img class="ev-poster-main" src="${ev.posters[posterIndex].src}" alt="${pick(ev.posters[posterIndex], "alt") || L("活动海报", "Event poster")}">
+        ${ev.posters.length > 1 ? `<div class="ev-thumbs">
           ${ev.posters.map((p, k) => `<button class="${k === posterIndex ? "active" : ""}" data-poster="${k}"><img src="${p.src}" alt="">${p.label}</button>`).join("")}
-        </div>
+        </div>` : ""}
       </div>
       <div class="ev-info">
         <div class="ev-kicker">${t.kicker}</div>
         <h2 id="evTitle">${t.title}</h2>
-        <blockquote>${t.quote}</blockquote>
+        ${t.quote ? `<blockquote>${t.quote}</blockquote>` : ""}
         ${t.paras.map(x => `<p>${x}</p>`).join("")}
         <dl class="ev-facts">${t.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
-        <div class="ev-film">${t.film}</div>
-        <div class="ev-host">${t.host}</div>
+        ${t.film ? `<div class="ev-film">${t.film}</div>` : ""}
+        ${t.host ? `<div class="ev-host">${t.host}</div>` : ""}
+        ${t.cta ? `<a class="btn dark ev-cta" href="#shop" data-close>${t.cta} <span class="arrow">→</span></a>` : ""}
       </div>
     </div>
-    <div class="ev-stills">${ev.stills.map(src => `<img src="${src}" alt="" loading="lazy">`).join("")}</div>`;
+    ${ev.stills.length ? `<div class="ev-stills${ev.stills.length === 4 ? " four" : ""}">${ev.stills.map(src => `<img src="${src}" alt="" loading="lazy">`).join("")}</div>` : ""}`;
 }
 function openEvent(i) {
   openEventIndex = i; posterIndex = 0; lastFocus = document.activeElement;
@@ -728,7 +776,7 @@ function openEvent(i) {
 }
 function closeEvent() {
   modal.hidden = true; document.body.classList.remove("no-scroll"); openEventIndex = -1;
-  if (lastFocus) lastFocus.focus();
+  if (lastFocus) lastFocus.focus({ preventScroll: true });
 }
 document.addEventListener("click", e => {
   const card = e.target.closest("[data-event]");
