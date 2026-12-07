@@ -12,7 +12,7 @@
   };
 
   // 语言：网址里的 ?lang=en / ?lang=de 优先，其次是访客在首页选过的语言
-  let lang = "zh";
+  let lang = "de";   // 默认语言：德语
   try { const saved = localStorage.getItem("zhi-lang"); if (LANGS.includes(saved)) lang = saved; } catch (e) {}
   const urlLang = new URLSearchParams(location.search).get("lang");
   if (LANGS.includes(urlLang)) lang = urlLang;

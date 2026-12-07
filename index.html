@@ -306,7 +306,7 @@
     </nav>
 
     <div class="tools">
-      <span class="lang"><button data-lang="zh" aria-label="中文">中</button><span class="sep">/</span><button data-lang="en" aria-label="English">EN</button><span class="sep">/</span><button data-lang="de" aria-label="Deutsch">DE</button></span>
+      <span class="lang"><button data-lang="de" aria-label="Deutsch">DE</button><span class="sep">/</span><button data-lang="en" aria-label="English">EN</button><span class="sep">/</span><button data-lang="zh" aria-label="中文">中</button></span>
       <button aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
     </div>
   </div>
@@ -405,7 +405,7 @@
 /* ==========================================================
    首屏照片：要换照片、改顺序、加地点说明，只改这里
    ========================================================== */
-let lang = "zh";
+let lang = "de";   // 默认语言：德语（访客选过的语言会被记住）
 try { const saved = localStorage.getItem("zhi-lang"); if (saved === "en" || saved === "de") lang = saved; } catch (e) {}
 const L = (zh, en, de) => (lang === "de" ? de || en : lang === "en" ? en : zh);   // 占位文字：按语言选一个（德语没填就用英文）
 const pick = (d, key) => (d ? (lang === "de" ? d[key + "De"] || d[key + "En"] || d[key]   // 数据：德语没填先用英文，英文没填再用中文
