@@ -86,7 +86,20 @@
   .mega ul { list-style: none; margin: 0; padding: 0; }
   .mega li a { display: block; padding: 4px 0; font-size: 14px; color: var(--muted); font-weight: 300; }
   .mega li a:hover { color: var(--black); }
-  .mega .mega-note { align-self: end; justify-self: end; font-family: var(--serif); font-size: 15px; color: var(--muted); max-width: 280px; }
+  .mega .mega-note { grid-column: -2 / -1; align-self: end; justify-self: end; margin: 0; font-family: var(--serif); font-size: 15px; color: var(--muted); max-width: 280px; }
+  .mega .wide { grid-column: span 2; }
+  .mega .wide ul { columns: 2; column-gap: 48px; }
+  .mega li { break-inside: avoid; }
+  .mega li a small { display: block; font-size: 12px; letter-spacing: .04em; opacity: .8; }
+  .mega-groups { display: contents; }
+  .brand, .nav-item > a { white-space: nowrap; }
+  /* 中等宽度屏幕：导航文字较长（德语）时收紧间距，隐藏标志旁的小字 */
+  @media (min-width: 901px) and (max-width: 1120px) {
+    nav.main { gap: 22px; }
+    .nav-right { gap: 24px; }
+    .tools { gap: 14px; }
+    .brand .en { display: none; }
+  }
 
   /* ========== H-01 首屏轮播 ========== */
   .hero { position: relative; height: 100vh; min-height: 620px; overflow: hidden; background: #111; color: var(--white); }
@@ -269,38 +282,42 @@
 
   <div class="nav-right">
     <nav class="main" id="mainNav">
+      <!-- 顺序与页面一致；下拉菜单里的条目由下方数据自动生成（见 renderNav） -->
       <div class="nav-item">
-        <a href="#shop">Shop</a>
+        <a href="#stories" data-en="Stories" data-de="Geschichten">故事</a>
         <div class="mega">
-          <div><h4 data-en="Kudzu Textiles" data-de="Textilien aus Ge-Ranke">葛根织物</h4><ul><li><a href="#shop" data-en="Backpacks" data-de="Rucksäcke">背包</a></li><li><a href="#shop" data-en="Wine Bags" data-de="Weintaschen">红酒包</a></li><li><a href="#shop" data-en="Coasters" data-de="Untersetzer">杯垫</a></li></ul></div>
-          <div><h4 data-en="Mosuo Handweaving" data-de="Mosuo-Handweberei">摩梭手工纺织</h4><ul><li><a href="#shop" data-en="Scarves" data-de="Schals">围巾</a></li><li><a href="#shop" data-en="Tablecloths" data-de="Tischdecken">桌布</a></li><li><a href="#shop" data-en="Backpacks" data-de="Rucksäcke">背包</a></li><li><a href="#shop" data-en="Phone Pouches" data-de="Handytaschen">手机包</a></li><li><a href="#shop" data-en="Earrings" data-de="Ohrringe">耳环</a></li><li><a href="#shop" data-en="Phone Straps" data-de="Handyketten">手机链</a></li></ul></div>
-          <div><h4 data-en="Ethnic Jewelry" data-de="Traditioneller Schmuck">民族饰品</h4><ul><li><a href="#shop" data-en="All Jewelry" data-de="Alle Schmuckstücke">全部饰品</a></li></ul></div>
-          <div></div>
-          <p class="mega-note" data-en="A thread, a piece of cloth, a pair of hands<br>give a people's memory a form you can touch." data-de="Ein Faden, ein Stück Stoff, ein Paar Hände<br>geben der Erinnerung eines Volkes eine Form, die man berühren kann.">一根线、一块布、一双手，<br>让民族的记忆有了可以触摸的模样。</p>
+          <div class="wide"><h4 data-en="Stories from the Villages" data-de="Geschichten aus den Dörfern">村寨里的故事</h4><ul data-mega="story"></ul></div>
+          <p class="mega-note" data-en="Step into the villages where people live, and hear their stories." data-de="Besuchen Sie die Dörfer, in denen die Menschen leben, und hören Sie ihre Geschichten.">走进他们生活的村寨，<br>听听这些故事吧。</p>
         </div>
       </div>
       <div class="nav-item">
-        <a href="#stories">Stories</a>
+        <a href="#shop" data-en="Shop" data-de="Shop">手作</a>
         <div class="mega">
-          <div><h4>Stories</h4><ul><li><a href="#stories" data-en="Travel Journals" data-de="Reisetagebücher">旅行记录册</a></li></ul></div>
+          <div class="mega-groups" data-mega="shop"></div>
+          <p class="mega-note" data-en="A thread, a piece of cloth, a pair of hands give a people's memory a form you can touch." data-de="Ein Faden, ein Stück Stoff, ein Paar Hände geben der Erinnerung eines Volkes eine Form, die man berühren kann.">一根线、一块布、一双手，<br>让民族的记忆有了可以触摸的模样。</p>
         </div>
       </div>
       <div class="nav-item">
-        <a href="#journeys">Journeys</a>
+        <a href="#journeys" data-en="Journeys" data-de="Reisen">旅程</a>
         <div class="mega">
-          <div><h4>Journeys</h4><ul><li><a href="#journeys" data-en="Travel Calendar" data-de="Reisekalender">旅行日历</a></li></ul></div>
+          <div class="wide"><h4 data-en="Featured Journeys" data-de="Ausgewählte Reisen">精选旅程</h4><ul data-mega="journey"></ul></div>
+          <p class="mega-note" data-en="Let the journey go beyond the scenery, into culture and everyday life." data-de="Eine Reise, die über die Landschaft hinausgeht – hinein in Kultur und Alltag.">让旅途深入风景，<br>也深入文化与日常。</p>
         </div>
       </div>
       <div class="nav-item">
-        <a href="#projects">Projects</a>
+        <a href="#projects" data-en="Projects" data-de="Projekte">项目</a>
         <div class="mega">
-          <div><h4>Projects</h4></div>
+          <div class="wide"><h4 data-en="Upcoming Events" data-de="Kommende Veranstaltungen">近期活动</h4><ul data-mega="event"></ul></div>
+          <p class="mega-note" data-en="Wherever we are in the world, let us meet China." data-de="Wo auch immer wir auf der Welt sind: Lassen Sie uns China begegnen.">让我们在世界各地，<br>遇见中国。</p>
         </div>
       </div>
       <div class="nav-item">
-        <a href="#about">About Us &amp; Contact</a>
+        <a href="#about" data-en="About Us &amp; Contact" data-de="Über uns &amp; Kontakt">关于我们</a>
         <div class="mega">
-          <div><h4>About</h4><ul><li><a href="#about" data-en="Who We Are" data-de="Wer wir sind">我们是谁</a></li><li><a href="#about" data-en="What We Do" data-de="Was wir tun">我们在做什么</a></li></ul></div>
+          <div><h4 data-en="About Us" data-de="Über uns">关于我们</h4><ul>
+            <li><a href="#about" data-en="What We Do" data-de="Was wir tun">我们在做什么</a></li>
+            <li><a href="mailto:zhicommunitas@gmail.com" data-en="Contact Us" data-de="Kontakt">联系我们</a></li>
+          </ul></div>
         </div>
       </div>
     </nav>
@@ -479,14 +496,21 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); 
    ========================================================== */
 const N = 7;   // 还没有照片的模块，先显示 7 张占位卡片
 
+/* ---------- Shop 分类（导航“手作”下拉菜单按这个分组；新商品填 cat） ---------- */
+const SHOP_CATS = [
+  { key: "ge",    name: "葛藤编织",     nameEn: "Ge Vine Weaving",   nameDe: "Ge-Ranken-Geflecht" },
+  { key: "mosuo", name: "摩梭手工纺织", nameEn: "Mosuo Handweaving", nameDe: "Mosuo-Handweberei" },
+  { key: "hani",  name: "哈尼族手工",   nameEn: "Hani Handcraft",    nameDe: "Hani-Handarbeit" },
+];
+
 /* ---------- Shop 卡片：detail 填细节图路径后，鼠标悬停会切换到细节图 ---------- */
 const SHOP = [
-  { img: "images/shop-01.jpg", detail: "", name: "葛编网兜瓶袋", nameEn: "Woven Vine Bottle Carrier", nameDe: "Flaschennetz aus Ge-Ranke", origin: "", originEn: "" },
-  { img: "images/shop-02.jpg", detail: "", name: "葛编镂空网兜·本色", nameEn: "Natural Vine Net Bag", nameDe: "Netztasche aus Ge-Ranke, naturfarben", origin: "", originEn: "" },
-  { img: "images/shop-03.jpg", detail: "", name: "葛编托特包·蓝", nameEn: "Blue Woven Vine Tote", nameDe: "Blaue Tragetasche aus Ge-Ranke", origin: "", originEn: "" },
-  { img: "images/shop-04.jpg", detail: "", name: "哈尼族手工缝制挎包", nameEn: "Hani Handmade Embroidered Shoulder Bag", nameDe: "Handgenähte, bestickte Umhängetasche der Hani", origin: "", originEn: "" },
-  { img: "images/shop-05.jpg", detail: "", name: "摩梭羊毛编织杯垫", nameEn: "Mosuo Handwoven Wool Coaster", nameDe: "Handgewebter Wolluntersetzer der Mosuo", origin: "", originEn: "" },
-  { img: "images/shop-06.jpg", detail: "", name: "葛编圆形杯垫", nameEn: "Woven Vine Coaster", nameDe: "Runder Untersetzer aus Ge-Ranke", origin: "", originEn: "" },
+  { img: "images/shop-01.jpg", cat: "ge", detail: "", name: "葛编网兜瓶袋", nameEn: "Woven Vine Bottle Carrier", nameDe: "Flaschennetz aus Ge-Ranke", origin: "", originEn: "" },
+  { img: "images/shop-02.jpg", cat: "ge", detail: "", name: "葛编镂空网兜·本色", nameEn: "Natural Vine Net Bag", nameDe: "Netztasche aus Ge-Ranke, naturfarben", origin: "", originEn: "" },
+  { img: "images/shop-03.jpg", cat: "ge", detail: "", name: "葛编托特包·蓝", nameEn: "Blue Woven Vine Tote", nameDe: "Blaue Tragetasche aus Ge-Ranke", origin: "", originEn: "" },
+  { img: "images/shop-04.jpg", cat: "hani", detail: "", name: "哈尼族手工缝制挎包", nameEn: "Hani Handmade Embroidered Shoulder Bag", nameDe: "Handgenähte, bestickte Umhängetasche der Hani", origin: "", originEn: "" },
+  { img: "images/shop-05.jpg", cat: "mosuo", detail: "", name: "摩梭羊毛编织杯垫", nameEn: "Mosuo Handwoven Wool Coaster", nameDe: "Handgewebter Wolluntersetzer der Mosuo", origin: "", originEn: "" },
+  { img: "images/shop-06.jpg", cat: "ge", detail: "", name: "葛编圆形杯垫", nameEn: "Woven Vine Coaster", nameDe: "Runder Untersetzer aus Ge-Ranke", origin: "", originEn: "" },
 ];
 
 /* ---------- Stories 卡片：地点、标题填好后，卡片上就会显示 ---------- */
@@ -629,6 +653,19 @@ document.querySelectorAll(".rail").forEach(rail => {
    卡片和照片地点的英文写在上面数据的 xxxEn 栏里，德语写在 xxxDe 栏里；
    活动详情的德语写在 detail.de 里。德语没填的地方会先显示英文
    ========================================================== */
+/* ---------- 导航下拉菜单：按页面上的数据生成，内容永远和页面一致 ---------- */
+function renderNav() {
+  const li = (href, text, sub) => `<li><a href="${href}">${text}${sub ? `<small>${sub}</small>` : ""}</a></li>`;
+  const fill = (key, html) => document.querySelectorAll(`[data-mega="${key}"]`).forEach(el => el.innerHTML = html);
+  fill("story", STORIES.map(d => li("#stories", pick(d, "title"), pick(d, "place"))).join(""));
+  fill("journey", JOURNEYS.map(d => li("#journeys", pick(d, "name"), pick(d, "place"))).join(""));
+  fill("event", EVENTS.map(d => li(d.url, pick(d, "title"), pick(d, "date"))).join(""));
+  fill("shop", SHOP_CATS.map(c => {
+    const items = SHOP.filter(d => d.cat === c.key);
+    return items.length ? `<div><h4>${pick(c, "name")}</h4><ul>${items.map(d => li("#shop", pick(d, "name"))).join("")}</ul></div>` : "";
+  }).join(""));
+}
+
 function setLang(next) {
   lang = next;
   document.documentElement.lang = { en: "en", de: "de" }[lang] || "zh-CN";
@@ -638,6 +675,7 @@ function setLang(next) {
   });
   document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
   document.querySelectorAll(".rail").forEach(rail => { renderRail(rail); rail.dispatchEvent(new Event("scroll")); });
+  renderNav();
   if (current >= 0) captionEl.textContent = pick(HERO_PHOTOS[current], "caption");
   try { localStorage.setItem("zhi-lang", lang); } catch (e) {}
 }
