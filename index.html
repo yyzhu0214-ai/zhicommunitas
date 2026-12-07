@@ -656,11 +656,11 @@ document.querySelectorAll(".rail").forEach(rail => {
 function renderNav() {
   const li = (href, text, sub) => `<li><a href="${href}">${text}${sub ? `<small>${sub}</small>` : ""}</a></li>`;
   const fill = (key, html) => document.querySelectorAll(`[data-mega="${key}"]`).forEach(el => el.innerHTML = html);
-  // 只显示简短的名字：故事、旅程显示地点；手作显示工艺分类；活动显示城市和日期
+  // 只显示简短的名字：故事、旅程显示地点；手作显示工艺分类；活动显示活动名称和日期
   fill("story", STORIES.map(d => li("#stories", pick(d, "place"))).join(""));
   fill("journey", JOURNEYS.map(d => li("#journeys", pick(d, "place"))).join(""));
   fill("shop", SHOP_CATS.filter(c => SHOP.some(d => d.cat === c.key)).map(c => li("#shop", pick(c, "name"))).join(""));
-  fill("event", EVENTS.map(d => li(d.url, pick(d, "city"), pick(d, "date"))).join(""));
+  fill("event", EVENTS.map(d => li(d.url, pick(d, "title"), pick(d, "date"))).join(""));
 }
 
 function setLang(next) {
