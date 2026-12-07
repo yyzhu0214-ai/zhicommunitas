@@ -91,7 +91,6 @@
   .mega .wide ul { columns: 2; column-gap: 48px; }
   .mega li { break-inside: avoid; }
   .mega li a small { display: block; font-size: 12px; letter-spacing: .04em; opacity: .8; }
-  .mega-groups { display: contents; }
   .brand, .nav-item > a { white-space: nowrap; }
   /* 中等宽度屏幕：导航文字较长（德语）时收紧间距，隐藏标志旁的小字 */
   @media (min-width: 901px) and (max-width: 1120px) {
@@ -293,7 +292,7 @@
       <div class="nav-item">
         <a href="#shop" data-en="Shop" data-de="Shop">一件物品</a>
         <div class="mega">
-          <div class="mega-groups" data-mega="shop"></div>
+          <div class="wide"><h4 data-en="Selected Handmade Pieces" data-de="Ausgewählte Handarbeiten">精选手作</h4><ul data-mega="shop"></ul></div>
           <p class="mega-note" data-en="A thread, a piece of cloth, a pair of hands give a people's memory a form you can touch." data-de="Ein Faden, ein Stück Stoff, ein Paar Hände geben der Erinnerung eines Volkes eine Form, die man berühren kann.">一根线、一块布、一双手，<br>让民族的记忆有了可以触摸的模样。</p>
         </div>
       </div>
@@ -657,13 +656,11 @@ document.querySelectorAll(".rail").forEach(rail => {
 function renderNav() {
   const li = (href, text, sub) => `<li><a href="${href}">${text}${sub ? `<small>${sub}</small>` : ""}</a></li>`;
   const fill = (key, html) => document.querySelectorAll(`[data-mega="${key}"]`).forEach(el => el.innerHTML = html);
-  fill("story", STORIES.map(d => li("#stories", pick(d, "title"), pick(d, "place"))).join(""));
-  fill("journey", JOURNEYS.map(d => li("#journeys", pick(d, "name"), pick(d, "place"))).join(""));
-  fill("event", EVENTS.map(d => li(d.url, pick(d, "title"), pick(d, "date"))).join(""));
-  fill("shop", SHOP_CATS.map(c => {
-    const items = SHOP.filter(d => d.cat === c.key);
-    return items.length ? `<div><h4>${pick(c, "name")}</h4><ul>${items.map(d => li("#shop", pick(d, "name"))).join("")}</ul></div>` : "";
-  }).join(""));
+  // 只显示简短的名字：故事、旅程显示地点；手作显示工艺分类；活动显示城市和日期
+  fill("story", STORIES.map(d => li("#stories", pick(d, "place"))).join(""));
+  fill("journey", JOURNEYS.map(d => li("#journeys", pick(d, "place"))).join(""));
+  fill("shop", SHOP_CATS.filter(c => SHOP.some(d => d.cat === c.key)).map(c => li("#shop", pick(c, "name"))).join(""));
+  fill("event", EVENTS.map(d => li(d.url, pick(d, "city"), pick(d, "date"))).join(""));
 }
 
 function setLang(next) {
