@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INTERWOVEN · 海德堡圣诞集市 | 知域 ZHI Communitas</title>
+<meta name="description" content="2026年12月12日 15:00–18:00，Wilhelmsplatz, Heidelberg。摩梭手织布包、哈尼葛藤网兜与云南线香。INTERWOVEN at the Heidelberg Christmas Market, Sat 12 Dec 2026, 15:00–18:00.">
+<link rel="canonical" href="https://zhicommunitas.com/events/christmas-market/">
+
+<!-- 分享到微信 / WhatsApp / 社交媒体时显示的标题、简介和图片 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="知域 ZHI Communitas">
+<meta property="og:url" content="https://zhicommunitas.com/events/christmas-market/">
+<meta property="og:title" content="INTERWOVEN · 海德堡圣诞集市 · Heidelberg Christmas Market">
+<meta property="og:description" content="12.12.2026 · 15:00–18:00 · Wilhelmsplatz, 69115 Heidelberg">
+<meta property="og:image" content="https://zhicommunitas.com/images/event-02-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* 颜色、字体与首页一致 */
+  :root {
+    --black: #000000;
+    --blue: #3A5675;
+    --gray: #D9D9D9;
+    --white: #FFFFFF;
+    --ink: #1c1c1c;
+    --muted: #6b6b6b;
+    --serif: "Noto Serif SC", "Songti SC", serif;
+    --sans: "Noto Sans SC", "PingFang SC", -apple-system, sans-serif;
+    --header-h: 76px;
+    --gutter: clamp(24px, 5vw, 72px);
+  }
+  * { box-sizing: border-box; }
+  html, body { overflow-x: clip; }
+  body { margin: 0; background: var(--white); color: var(--ink); font-family: var(--sans); font-weight: 400; line-height: 1.7; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+  header {
+    position: sticky; top: 0; z-index: 50;
+    height: var(--header-h);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 var(--gutter);
+    background: var(--white); color: var(--black); box-shadow: 0 1px 0 rgba(0,0,0,.08);
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+  .brand .zh { font-family: var(--serif); font-size: 24px; font-weight: 600; letter-spacing: .08em; }
+  .brand .en { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; opacity: .85; }
+  .tools { display: flex; align-items: center; gap: 20px; font-size: 13px; letter-spacing: .08em; }
+  .tools .lang { display: flex; align-items: center; gap: 6px; }
+  .tools .lang button { padding: 4px 2px; opacity: .5; letter-spacing: .08em; transition: opacity .2s; }
+  .tools .lang button:hover { opacity: .85; }
+  .tools .lang button.active { opacity: 1; font-weight: 500; }
+  .tools .lang .sep { opacity: .4; }
+
+  main { max-width: 1180px; margin: 0 auto; padding: 40px var(--gutter) 96px; }
+  .back { display: inline-flex; gap: 8px; font-size: 13px; letter-spacing: .1em; color: var(--muted); margin-bottom: 40px; }
+  .back:hover { color: var(--black); }
+
+  .ev-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: start; }
+  .ev-poster { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; background: #eee; }
+  .ev-kicker { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--blue); }
+  h1 { margin: 10px 0 24px; font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3vw, 38px); line-height: 1.35; letter-spacing: .02em; text-wrap: balance; }
+  .ev-info p { margin: 0 0 14px; font-size: 15px; line-height: 1.9; font-weight: 300; }
+  .ev-facts { margin: 28px 0 0; padding: 22px 0; border-top: 1px solid var(--gray); border-bottom: 1px solid var(--gray); display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; font-size: 14px; }
+  .ev-facts dt { color: var(--muted); font-size: 12px; letter-spacing: .1em; padding-top: 2px; }
+  .ev-facts dd { margin: 0; }
+  .ev-facts dd a { color: var(--blue); border-bottom: 1px solid rgba(58,86,117,.35); }
+  .ev-facts dd a:hover { border-bottom-color: var(--blue); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px; margin-top: 28px;
+    padding: 14px 30px; border: 1px solid currentColor; color: var(--blue);
+    font-size: 14px; letter-spacing: .12em;
+    transition: background .3s, color .3s, border-color .3s;
+  }
+  .btn .arrow { transition: transform .3s; }
+  .btn:hover { background: var(--blue); color: var(--white); border-color: var(--blue); }
+  .btn:hover .arrow { transform: translateX(4px); }
+
+  .ev-stills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 72px; }
+  .ev-stills img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 30%; display: block; }
+
+  footer { background: var(--black); color: rgba(255,255,255,.6); padding: 36px var(--gutter); font-size: 12px; letter-spacing: .1em; display: flex; justify-content: space-between; }
+
+  @media (max-width: 800px) {
+    main { padding-top: 28px; }
+    .back { margin-bottom: 28px; }
+    .ev-grid { grid-template-columns: 1fr; gap: 32px; }
+    .ev-stills { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 48px; }
+    footer { flex-direction: column; gap: 6px; }
+  }
+  @media (max-width: 420px) {
+    .brand { gap: 8px; }
+    .brand .en { font-size: 10px; letter-spacing: .12em; }
+    .tools { gap: 12px; }
+    .tools .lang { gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="/"><span class="zh">知域</span><span class="en">ZHI Communitas</span></a>
+  <div class="tools">
+    <span class="lang"><button data-lang="zh" aria-label="中文">中</button><span class="sep">/</span><button data-lang="en" aria-label="English">EN</button><span class="sep">/</span><button data-lang="de" aria-label="Deutsch">DE</button></span>
+  </div>
+</header>
+
+<main>
+  <a class="back" href="/#projects" data-t="back">← 返回首页</a>
+  <div class="ev-grid">
+    <img class="ev-poster" src="/images/event-02-poster.jpg" alt="" data-t-alt="alt">
+    <div class="ev-info">
+      <div class="ev-kicker" data-t="kicker"></div>
+      <h1 data-t="title"></h1>
+      <div data-t="paras"></div>
+      <dl class="ev-facts">
+        <dt data-t="dateLabel"></dt><dd data-t="date"></dd>
+        <dt data-t="timeLabel"></dt><dd data-t="time"></dd>
+        <dt data-t="placeLabel"></dt><dd><a href="https://www.google.com/maps/search/?api=1&query=Wilhelmsplatz%2C+69115+Heidelberg" target="_blank" rel="noopener">Wilhelmsplatz, 69115 Heidelberg</a></dd>
+      </dl>
+      <a class="btn" href="/#shop"><span data-t="cta"></span> <span class="arrow">→</span></a>
+    </div>
+  </div>
+  <div class="ev-stills">
+    <img src="/images/event-02-still-1.jpg" alt="" loading="lazy">
+    <img src="/images/event-02-still-2.jpg" alt="" loading="lazy">
+    <img src="/images/event-02-still-3.jpg" alt="" loading="lazy">
+    <img src="/images/event-02-still-4.jpg" alt="" loading="lazy">
+  </div>
+</main>
+
+<footer>
+  <span>© 2026 ZHI Communitas 知域</span>
+  <span>Heidelberg · Frankfurt · Yunnan</span>
+</footer>
+
+<script>
+/* ==========================================================
+   活动内容：中 / 英 / 德三种语言，改文字只改这里
+   （首页“近期活动”弹窗里也有同样的内容，改的话两边一起改）
+   ========================================================== */
+const T = {
+  zh: {
+    pageTitle: "INTERWOVEN · 海德堡圣诞集市 | 知域 ZHI Communitas",
+    back: "← 返回首页",
+    alt: "INTERWOVEN 海德堡圣诞集市活动海报",
+    kicker: "圣诞集市 · 海德堡",
+    title: "INTERWOVEN&nbsp;· 海德堡圣诞集市",
+    paras: [
+      "冬天的海德堡，我们把云南的一段手艺带到了圣诞集市。",
+      "摊位上有摩梭人的手织布包和钩织杯垫，有哈尼人用葛藤纤维一针一针结成的网兜，还有来自云南的线香。每一件都出自山里女性手艺人之手，没有两件完全一样。",
+      "来摊位前停一停，摸摸这些纤维，听我们讲讲它们从哪里来。这也是我们展览项目 INTERWOVEN 编织之间的一次小小预告。",
+    ],
+    dateLabel: "日期", date: "2026年12月12日（周六）",
+    timeLabel: "时间", time: "15:00–18:00",
+    placeLabel: "地点",
+    cta: "逛逛我们的手作商店",
+  },
+  en: {
+    pageTitle: "INTERWOVEN · Heidelberg Christmas Market | ZHI Communitas",
+    back: "← Back to home",
+    alt: "Poster for INTERWOVEN at the Heidelberg Christmas Market",
+    kicker: "Christmas Market · Heidelberg",
+    title: "INTERWOVEN&nbsp;· Heidelberg Christmas Market",
+    paras: [
+      "This winter we're bringing a piece of Yunnan's craft heritage to Heidelberg's Christmas market.",
+      "At our stall you'll find hand-woven Mosuo bags and crocheted coasters, net bags knotted by Hani women from Ge vine (Pueraria) fibre, and incense from Yunnan. Every piece is made by hand by women artisans in the mountains of southwest China, and no two are alike.",
+      "Stop by, feel the fibres, and hear where they come from. The stall is also a first glimpse of our exhibition project INTERWOVEN.",
+    ],
+    dateLabel: "Date", date: "Saturday, 12 December 2026",
+    timeLabel: "Time", time: "15:00–18:00",
+    placeLabel: "Location",
+    cta: "Visit our craft shop",
+  },
+  de: {
+    pageTitle: "INTERWOVEN · Heidelberger Weihnachtsmarkt | ZHI Communitas",
+    back: "← Zur Startseite",
+    alt: "Plakat für INTERWOVEN auf dem Heidelberger Weihnachtsmarkt",
+    kicker: "Weihnachtsmarkt · Heidelberg",
+    title: "INTERWOVEN&nbsp;· Heidelberger Weihnachtsmarkt",
+    paras: [
+      "In diesem Winter bringen wir ein Stück Handwerkstradition aus Yunnan auf den Heidelberger Weihnachtsmarkt.",
+      "An unserem Stand finden Sie handgewebte Taschen und gehäkelte Untersetzer der Mosuo, Netztaschen, die Hani-Frauen aus den Fasern der Ge-Ranke (Pueraria) knüpfen, und Räucherstäbchen aus Yunnan. Jedes Stück wird von Kunsthandwerkerinnen in den Bergen Südwestchinas von Hand gefertigt, und keines gleicht dem anderen.",
+      "Kommen Sie vorbei, fühlen Sie die Fasern und erfahren Sie, woher sie kommen. Der Stand ist zugleich ein erster Vorgeschmack auf unser Ausstellungsprojekt INTERWOVEN.",
+    ],
+    dateLabel: "Datum", date: "Samstag, 12. Dezember 2026",
+    timeLabel: "Uhrzeit", time: "15:00–18:00 Uhr",
+    placeLabel: "Ort",
+    cta: "Zu unserem Handwerksladen",
+  },
+};
+
+/* 语言：网址里的 ?lang=de / ?lang=en 优先，其次是访客在首页选过的语言 */
+let lang = "zh";
+try { const saved = localStorage.getItem("zhi-lang"); if (T[saved]) lang = saved; } catch (e) {}
+const urlLang = new URLSearchParams(location.search).get("lang");
+if (T[urlLang]) lang = urlLang;
+
+function setLang(next) {
+  lang = next;
+  const t = T[lang];
+  document.documentElement.lang = { en: "en", de: "de" }[lang] || "zh-CN";
+  document.title = t.pageTitle;
+  document.querySelectorAll("[data-t]").forEach(el => {
+    const v = t[el.dataset.t];
+    el.innerHTML = Array.isArray(v) ? v.map(x => `<p>${x}</p>`).join("") : v;
+  });
+  document.querySelectorAll("[data-t-alt]").forEach(el => { el.alt = t[el.dataset.tAlt]; });
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  try { localStorage.setItem("zhi-lang", lang); } catch (e) {}
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+setLang(lang);
+</script>
+</body>
+</html>
