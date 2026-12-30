@@ -523,7 +523,7 @@ const SHOP = [
 
 /* ---------- Stories 卡片：地点、标题填好后，卡片上就会显示 ---------- */
 const STORIES = [
-  { img: "images/story-01.jpg", place: "勐海", placeEn: "Menghai", title: "阿克老寨：跟克木女性学编葛", titleEn: "Weaving Vine with Khmu Women in Ake Old Village", titleDe: "Altes Dorf Ake: Ge-Ranke flechten mit Khmu-Frauen" },
+  { url: "/stories/ake-village/", img: "images/story-01.jpg", place: "勐海", placeEn: "Menghai", title: "认识西双版纳的哈尼族", titleEn: "Exploring Hani Culture in Xishuangbanna", titleDe: "Die Kultur der Hani in Xishuangbanna" },
   { img: "images/story-02.jpg", place: "奔子栏", placeEn: "Benzilan", title: "哈充村：空心村里酿出葡萄酒", titleEn: "Hachong: Wine Returns to an Empty Village", titleDe: "Hachong: Wein kehrt in ein verlassenes Dorf zurück" },
   { img: "images/story-03.jpg", place: "茨中", placeEn: "Cizhong", title: "澜沧江畔的百年天主教", titleEn: "A Century of Catholic Faith by the Mekong", titleDe: "Ein Jahrhundert katholischer Glaube am Mekong" },
   { img: "images/story-04.jpg", place: "小中甸", placeEn: "Xiaozhongdian", title: "达拉节：八月的藏族赛马会", titleEn: "Dala: A Tibetan Horse Festival in August", titleDe: "Dala: Ein tibetisches Pferdefest im August" },
@@ -583,7 +583,7 @@ const templates = {
       <div class="card-title">${pick(d, "name") || L("商品名称", "Product name", "Produktname") + " " + i}</div>
     </a>`,
   story: (i, d = {}) => `
-    <a class="card" href="#">
+    <a class="card" href="${d.url || "#"}">
       <div class="card-img">
         ${photo(d)}
         <div class="story-text"><div class="place">${pick(d, "place") || L("地点", "Place", "Ort")}</div><div class="name">${pick(d, "title") || L("故事标题 ", "Story title ", "Titel der Geschichte ") + i}</div></div>
@@ -666,7 +666,7 @@ function renderNav() {
   const li = (href, text, sub) => `<li><a href="${href}">${text}${sub ? `<small>${sub}</small>` : ""}</a></li>`;
   const fill = (key, html) => document.querySelectorAll(`[data-mega="${key}"]`).forEach(el => el.innerHTML = html);
   // 只显示简短的名字：故事、旅程显示地点；手作显示工艺分类；活动显示活动名称和日期
-  fill("story", STORIES.map(d => li("#stories", pick(d, "place"))).join(""));
+  fill("story", STORIES.map(d => li(d.url || "#stories", pick(d, "place"))).join(""));
   fill("journey", JOURNEYS.map(d => li("#journeys", pick(d, "place"))).join(""));
   fill("shop", SHOP_CATS.filter(c => SHOP.some(d => d.cat === c.key)).map(c => li("#shop", pick(c, "name"))).join(""));
   fill("event", EVENTS.map(d => li(d.url, pick(d, "title"), pick(d, "date"))).join(""));

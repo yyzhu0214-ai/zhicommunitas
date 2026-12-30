@@ -1,0 +1,151 @@
+/* ==========================================================
+   所有文章页面共用的样式（颜色、字体与首页一致）
+   电脑端：图片栏 960px，正文栏 720px，共用同一条中轴线
+   ========================================================== */
+:root {
+  --black: #000000;
+  --blue: #3A5675;
+  --gray: #D9D9D9;
+  --white: #FFFFFF;
+  --ink: #1c1c1c;
+  --muted: #6b6b6b;
+  --serif: "Noto Serif SC", "Songti SC", serif;
+  --sans: "Noto Sans SC", "PingFang SC", -apple-system, sans-serif;
+  --header-h: 76px;
+  --gutter: clamp(24px, 5vw, 72px);
+  --fig-w: 960px;      /* 图片展示宽度 */
+  --col-w: 720px;      /* 正文栏宽 */
+  --tall-w: 560px;     /* 单张竖图宽度 */
+  --text-inset: clamp(0px, 4vw, 48px);   /* 正文比图片多留的两侧空白 */
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--white); color: var(--ink); font-family: var(--sans); font-weight: 400; line-height: 1.7; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+img { display: block; max-width: 100%; }
+
+/* ---------- 导航栏（与活动页一致） ---------- */
+header {
+  position: sticky; top: 0; z-index: 50;
+  height: var(--header-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--gutter);
+  background: var(--white); color: var(--black); box-shadow: 0 1px 0 rgba(0,0,0,.08);
+}
+.brand { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+.brand .mark { height: 32px; width: auto; flex: none; align-self: center; margin-right: 4px; color: var(--blue); --mark-dot: #E2BC55; }
+.brand .zh { font-family: var(--serif); font-size: 24px; font-weight: 600; letter-spacing: .08em; }
+.brand .en { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; opacity: .85; }
+.tools { display: flex; align-items: center; gap: 20px; font-size: 13px; letter-spacing: .08em; }
+.tools .lang { display: flex; align-items: center; gap: 6px; }
+.tools .lang button { padding: 4px 2px; opacity: .5; letter-spacing: .08em; transition: opacity .2s; }
+.tools .lang button:hover { opacity: .85; }
+.tools .lang button.active { opacity: 1; font-weight: 500; }
+.tools .lang .sep { opacity: .4; }
+
+/* ---------- 01 首屏封面：满宽，占满导航栏以下的首屏 ---------- */
+.st-cover { height: calc(100svh - var(--header-h)); min-height: 420px; background: #e9e6e0; }
+.st-cover img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- 02 标题与署名：地区 / 标题 / 作者 / 日期，整组居中 ---------- */
+.st-head { text-align: center; padding: 72px var(--gutter) 64px; }
+.st-region { display: inline-block; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--blue); padding-bottom: 3px; border-bottom: 1px solid rgba(58,86,117,.4); }
+.st-head h1 { margin: 22px auto 26px; max-width: 820px; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.42; letter-spacing: .03em; text-wrap: balance; }
+.st-author, .st-date { font-size: 13px; letter-spacing: .1em; color: var(--muted); line-height: 1.9; }
+.st-draft { display: inline-block; margin-top: 28px; padding: 6px 14px; border: 1px dashed rgba(58,86,117,.5); color: var(--blue); font-size: 12px; letter-spacing: .08em; }
+
+/* ---------- 03 正文：单栏居中，文字左对齐 ---------- */
+.st-body > p, .st-body > h2, .st-body > blockquote, .st-body > .st-btn {
+  max-width: calc(var(--col-w) + 2 * var(--gutter) + 2 * var(--text-inset));
+  margin-left: auto; margin-right: auto;
+  padding-left: calc(var(--gutter) + var(--text-inset)); padding-right: calc(var(--gutter) + var(--text-inset));
+}
+.st-body > p { margin-top: 0; margin-bottom: 1.25em; font-size: 17px; line-height: 1.95; letter-spacing: .02em; }
+.st-body > p a { color: var(--blue); border-bottom: 1px solid rgba(58,86,117,.35); }
+.st-body > p a:hover { border-bottom-color: var(--blue); }
+.st-body strong { font-weight: 500; }
+.st-body > h2 { margin-top: 2.6em; margin-bottom: 1em; font-family: var(--serif); font-weight: 600; font-size: 22px; line-height: 1.6; letter-spacing: .04em; }
+.st-body > blockquote { margin-top: 2.2em; margin-bottom: 2.2em; font-family: var(--serif); font-size: 20px; line-height: 1.85; color: var(--blue); }
+.st-body > blockquote::before { content: ""; display: block; width: 32px; height: 1px; background: currentColor; margin-bottom: 18px; }
+
+.st-body > p.st-lead { font-family: var(--serif); font-size: 19px; line-height: 1.95; margin-bottom: 1.6em; }
+.st-body > .st-btn { margin-top: 2.4em; margin-bottom: 1.25em; }
+.btn {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 14px 30px; border: 1px solid currentColor; color: var(--blue);
+  font-size: 14px; letter-spacing: .12em;
+  transition: background .3s, color .3s, border-color .3s;
+}
+.btn .arrow { transition: transform .3s; }
+.btn:hover { background: var(--blue); color: var(--white); border-color: var(--blue); }
+.btn:hover .arrow { transform: translateX(4px); }
+
+/* ---------- 04–06 图片：全篇统一展示宽度，左右边缘对齐 ---------- */
+.fig {
+  max-width: calc(var(--fig-w) + 2 * var(--gutter));
+  margin: 64px auto;
+  padding: 0 var(--gutter);
+}
+.fig img { width: 100%; height: auto; background: #eee; }
+/* 两张竖图并排：等高，按各自比例分配宽度，宽度 + 间距 = 一张横图 */
+.fig .pair { display: flex; gap: 8px; align-items: flex-start; }
+.fig .pair > div { flex: var(--r, .75) 1 0; min-width: 0; }
+/* 单张竖图：缩窄后居中 */
+.fig.tall .frame, .fig.tall figcaption { max-width: var(--tall-w); margin-left: auto; margin-right: auto; }
+
+/* 图注：紧跟图片、与图片左边缘对齐，统一使用品牌蓝；摄影署名接在末尾 */
+.fig figcaption {
+  margin-top: 12px; padding-bottom: 14px;
+  border-bottom: 1px solid rgba(58,86,117,.3);
+  font-size: 13.5px; line-height: 1.75; letter-spacing: .03em; color: var(--blue);
+}
+.fig .credit { opacity: .75; white-space: nowrap; }
+.fig .credit::before { content: "·"; margin: 0 .6em; }
+.fig figcaption > .credit:first-child::before { content: none; margin: 0; }
+
+/* ---------- 07 相关文章 ---------- */
+.st-related { max-width: calc(1180px + 2 * var(--gutter)); margin: 128px auto 0; padding: 0 var(--gutter) 112px; }
+.st-related h2 { text-align: center; margin: 0 0 48px; font-family: var(--serif); font-weight: 400; font-size: 26px; letter-spacing: .12em; }
+.rel-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 28px; }
+.rel-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: #eee; transition: opacity .3s; }
+.rel-card:hover img { opacity: .85; }
+.rel-card .r-region { display: inline-block; margin-top: 16px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid rgba(0,0,0,.25); padding-bottom: 2px; }
+.rel-card .r-title { margin-top: 10px; font-family: var(--serif); font-size: 17px; line-height: 1.6; letter-spacing: .02em; }
+.rel-card:hover .r-title { color: var(--blue); }
+
+footer { background: var(--black); color: rgba(255,255,255,.6); padding: 36px var(--gutter); font-size: 12px; letter-spacing: .1em; display: flex; justify-content: space-between; }
+
+/* ---------- 平板 ---------- */
+@media (max-width: 1000px) {
+  .rel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* ---------- 08 手机端 ---------- */
+@media (max-width: 600px) {
+  .st-cover { height: min(72svh, 125vw); min-height: 0; }
+  .st-head { padding: 44px 20px 40px; }
+  .st-head h1 { margin: 16px auto 20px; font-size: 27px; }
+  .st-body > p, .st-body > h2, .st-body > blockquote, .st-body > .st-btn { padding-left: 20px; padding-right: 20px; }
+  .st-body > p { font-size: 16px; line-height: 1.9; }
+  .st-body > p.st-lead { font-size: 17px; }
+  .st-body > blockquote { font-size: 18px; }
+  /* 图片向两侧延伸，图注留出正文同样的边距 */
+  .fig { margin: 44px auto; padding: 0; }
+  .fig figcaption { margin-left: 20px; margin-right: 20px; }
+  .fig .pair { gap: 4px; }
+  .fig.stack .pair { flex-direction: column; gap: 12px; }   /* 主体太小的双竖图改为上下排列 */
+  .fig.stack .pair > div { flex: none; }
+  .fig.tall .frame, .fig.tall figcaption { max-width: 82%; margin-left: auto; margin-right: auto; }
+  .st-related { margin-top: 88px; padding: 0 20px 72px; }
+  .st-related h2 { font-size: 22px; margin-bottom: 32px; }
+  .rel-grid { gap: 32px 14px; }
+  .rel-card .r-title { font-size: 15px; }
+  footer { flex-direction: column; gap: 6px; }
+}
+@media (max-width: 420px) {
+  .brand { gap: 8px; }
+  .brand .en { display: none; }
+  .brand .mark { height: 28px; }
+  .tools { gap: 12px; }
+  .tools .lang { gap: 4px; }
+}
